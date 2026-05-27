@@ -1,0 +1,164 @@
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Pokémon AI Agent | gtazevedo</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="index.html" class="logo"><strong>Quantitative Risk Portfolio</strong> by gtazevedo</a>
+									<ul class="icons">
+										<li><a href="https://github.com/gtazevedo" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+										<li><a href="https://www.linkedin.com/in/tolottiazevedo/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+									</ul>
+								</header>
+
+							<!-- Content -->
+								<section>
+									<header class="main">
+										<h1>Pokémon Fire Red AI Agent <span style="font-size: 0.6em; color: #f56a6a; font-weight: bold; margin-left: 10px;">[Active RL Project]</span></h1>
+									</header>
+
+									<p>The <strong>Pokémon Fire Red Agent</strong> is an active deep reinforcement learning (DRL) project written in <strong>Python</strong> that trains an autonomous agent to play Pokémon Fire Red (GBA). Rather than relying on hardcoded button-pressing macros, the system leverages state-of-the-art DRL algorithms, computer vision, and local text classification to navigate maps, manage items, and optimize competitive battle strategies.</p>
+
+									<p>Training agents in retro RPG sandboxes provides a phenomenal validation ground for complex systems engineering. The core algorithmic challenges—such as multi-variable reward shaping, state estimations under partial observability, policy collapse prevention, and parallel environment orchestration—map directly onto high-performance financial data modeling and stress-testing pipelines.</p>
+									
+									<p>The complete codebase, training logs, models, and utility scripts are hosted on the <a href="https://github.com/gtazevedo/pkmn_fire_red" target="_blank">Pokémon Fire Red GitHub Repository</a>.</p>
+
+									<hr class="major" />
+
+									<h2>Core System & Algorithmic Architecture</h2>
+									<p>The repository (currently at version <strong>v14</strong>) features a highly decoupled, object-oriented architecture designed to handle real-time GBA emulator interactions, statistical reward scaling, and neural network updates:</p>
+
+									<div class="row">
+										<div class="col-6 col-12-medium">
+											<h3>1. Recurrent PPO & LSTM Policy Network</h3>
+											<p>To solve sequential decision problems with long-term dependencies, the agent utilizes a <strong>Recurrent PPO (Proximal Policy Optimization)</strong> model with an underlying LSTM layer:</p>
+											<ul>
+												<li><strong>Temporal Memory:</strong> The LSTM architecture allows the agent to maintain hidden states across frames, which is vital for remembering routes and battle menu contexts.</li>
+												<li><strong>Optimized Action Space:</strong> Maps GBA controller button inputs into a structured discrete action space (A, B, UP, DOWN, LEFT, RIGHT).</li>
+											</ul>
+										</div>
+										<div class="col-6 col-12-medium">
+											<h3>2. Pytesseract OCR & TextAdvisor Pipeline</h3>
+											<p>A key innovation is the offline text-processing pipeline, which parses visual frames in real time to feed structured features back to the neural network:</p>
+											<ul>
+												<li><strong>Lightweight OCR:</strong> Uses <strong>pytesseract</strong> (Tesseract OCR backend) to extract text from cropped GBA dialog frames in under 0.08 seconds per call.</li>
+												<li><strong>Situation Classification:</strong> Rules-based text mapping classifies game frames into structured states (Level Up, Battle Menu, Dialog, Yes/No, and Pokémon Center Healing).</li>
+												<li><strong>Situation Embeddings:</strong> Generates a 5-dimensional normalized vector (Situation, Recommended Action, Confidence, Steps, OCR Age) appended directly to the RAM observation vector (`RAM_SIZE = 20`).</li>
+											</ul>
+										</div>
+									</div>
+
+									<hr class="major" />
+
+									<div class="row">
+										<div class="col-6 col-12-medium">
+											<h3>3. VecNormalize & Reward Scaling Mechanics</h3>
+											<p>In complex RL sandboxes, reward scale variations can destablize value networks. The v14 architecture implements mathematical stabilization:</p>
+											<ul>
+												<li><strong>Dynamic Scaling:</strong> Utilizes <strong>VecNormalize</strong> to dynamically standardize rewards based on rolling mean and variance, avoiding manual clipping anomalies.</li>
+												<li><strong>First Strike Bonus:</strong> Implements a strategic first-strike reward bonus (+12.0) coupled with battle idle penalties. This mathematical framework eliminates "passive farming" behavior, forcing the agent to navigate menus and attack to turn a profit.</li>
+												<li><strong>Outlier Preservation:</strong> Standardizing advantage distributions ensures severe terminal penalties (such as whiteouts or farm traps) remain proportionally impactful.</li>
+											</ul>
+										</div>
+										<div class="col-6 col-12-medium">
+											<h3>4. ProgressManager & Curriculum Milestones</h3>
+											<p>To overcome exploration bottlenecks, a custom curriculum progress manager acts as an automated state-saving engine:</p>
+											<ul>
+												<li><strong>Milestone Checkpoints:</strong> Automatically monitors game RAM variables (such as map coordinates and gym badges) to save emulator states at milestone cities (Viridian, Pewter, Cerulean, Vermilion, Celadon, Fuchsia, Saffron, Cinnabar, Indigo Plateau).</li>
+												<li><strong>Adaptive Resets:</strong> Randomizes resetting states. The agent adapts from resetting at the very beginning to spawning at advanced milestone checkpoints, encouraging faster map exploration.</li>
+											</ul>
+										</div>
+									</div>
+
+									<hr class="major" />
+
+									<h2>Headless Training & Dev-ops Setup</h2>
+									<p>The training environment is engineered for continuous, high-throughput execution on local server architectures:</p>
+									<ul>
+										<li><strong>WSL Integration:</strong> Orchestrated within an Ubuntu distribution on Windows Subsystem for Linux (WSL).</li>
+										<li><strong>Headless Multiplexing:</strong> Executes training runs continuously in background tmux sessions (`tmux new -s treino`) using multi-process parallel environments (`SubprocVecEnv` with 6 CPU workers).</li>
+										<li><strong>TensorBoard Monitoring:</strong> Real-time reward logs, entropy coefficients, value loss distributions, and OCR metrics are output directly to TensorBoard for granular hyperparameter tuning.</li>
+									</ul>
+									
+									<ul class="actions">
+										<li><a href="https://github.com/gtazevedo/pkmn_fire_red" class="button primary big" target="_blank"><span class="icon brands fa-github"></span> View Code on GitHub</a></li>
+									</ul>
+
+								</section>
+
+						</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+
+							<!-- Menu -->
+								<nav id="menu">
+									<header class="major">
+										<h2>Menu</h2>
+									</header>
+									<ul>
+										<li><a href="index.html">Homepage</a></li>
+										<li><a href="welcome.html">About Me</a></li>
+										<li>
+											<span class="opener">Projects</span>
+											<ul>
+												<li><a href="cra_in_py.html">Credit Risk in Python</a></li>
+												<li><a href="the_book_club.html">The Book Club</a></li>
+												<li><a href="pkmn_fire_red.html">Pokémon AI Agent</a></li>
+											</ul>
+										</li>
+									</ul>
+								</nav>
+
+							<!-- Get in Touch -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<p>Interested in collaborating on quantitative projects, discussing credit risk methodology, or exploring professional opportunities? Let's connect.</p>
+									<ul class="contact">
+										<li class="icon solid fa-envelope">gtazevedo [at] github</li>
+										<li class="icon brands fa-linkedin-in"><a href="https://www.linkedin.com/in/tolottiazevedo/" target="_blank">LinkedIn Profile</a></li>
+										<li class="icon brands fa-github"><a href="https://github.com/gtazevedo" target="_blank">GitHub Profile</a></li>
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; gtazevedo. All rights reserved.<br />Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+								</footer>
+
+						</div>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>

@@ -1,7 +1,12 @@
 <!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
 <html>
 	<head>
-		<title>Welcome</title>
+		<title>Credit Risk Analytics | gtazevedo</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -16,12 +21,13 @@
 						<div class="inner">
 
 							<!-- Header -->
-							<header id="header">
-								<a href="index.html" class="logo"><strong>My Projects</strong> by gtazevedo</a>
-								<ul class="icons">
-									<li><a href="https://github.com/gtazevedo" class="icon brands fa-github"><span class="label">Github</span></a></li>
-								</ul>
-							</header>
+								<header id="header">
+									<a href="index.html" class="logo"><strong>Quantitative Risk Portfolio</strong> by gtazevedo</a>
+									<ul class="icons">
+										<li><a href="https://github.com/gtazevedo" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+										<li><a href="https://www.linkedin.com/in/tolottiazevedo/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+									</ul>
+								</header>
 
 							<!-- Content -->
 								<section>
@@ -29,117 +35,118 @@
 										<h1>Credit Risk Analytics in Python</h1>
 									</header>
 
-									<p>So, the idea in this one is quite simple. There's a book <a href="https://www.wiley.com/en-us/Credit+Risk+Analytics%3A+Measurement+Techniques%2C+Applications%2C+and+Examples+in+SAS-p-9781119143987">Credit Risk Analytics - Measurement Techniques Applications and Examples in SAS</a>
-										that brings a lot of examples in python. While reading this book I'm kinda of resuming it's content while trying to replicate
-										the SAS examples presents in the book in python.
-									</p>
+									<p>The objective of this project is to implement and expand upon the core quantitative credit risk frameworks presented in the landmark textbook <a href="https://www.wiley.com/en-us/Credit+Risk+Analytics%3A+Measurement+Techniques%2C+Applications%2C+and+Examples+in+SAS-p-9781119143987" target="_blank"><em>Credit Risk Analytics: Measurement Techniques, Applications, and Examples in SAS</em></a> (Wiley, 2016). In this repository, I translate the legacy SAS mathematical formulations and econometric modeling examples into a modern, modular, and open-source <strong>Python</strong> environment.</p>
 
-									<p>
-										I won't go into much detail here nor replicate the codes as they were written in .ipynb file format in <a href="https://github.com/gtazevedo/cra_mtae_sas_in_py">this github project</a>,
-										feel free to access it and check the notebooks. They have a little bit of theory (in some cases), as well as the python examples. I'm still reading the book and writing the codes, as I advance I'll keep updating the github project and this page.
-									</p>
-
-									<p>For all my codes, I've used the datasets from the book, you can find it <a href="http://www.creditriskanalytics.net/">here</a>
-									They are quite interesting for study uses too. So I'll leave a brief descripton of the datasets present.
-									<ul>
-										<li>HMEQ: Reports characteristics and delinquency information of 5960 home equity loans.</li>
-										<li>Data Set Mortgage: Data set in panel form and reports origination and performance observations of 50000 residentials U.S 
-											mortagage borrowers over 60 periods. Periods have been deidentified.
-										</li>
-										<li>Data Set LGD: Data set includes 2545 observations on loans and LGDs.</li>
-										<li>Corporate ratings where the ratings have been numerically encoded(1 = AAA, and so on).</li>
-									</ul>
-									</p>
+									<p>Rather than providing simple scripts, the project builds complete modeling pipelines—covering exploratory data analysis, data preparation, Weight of Evidence (WoE) scoring, survival analysis, and portfolio stress testing. All production-grade code, statistical charts, and markdown derivations are documented in Jupyter notebooks and hosted in the <a href="https://github.com/gtazevedo/cra_mtae_sas_in_py" target="_blank">companion GitHub repository</a>.</p>
 
 									<hr class="major" />
-									<h2>About the github project</h2>
-									<p>The project follows the same logic as the book, each chapter is a different notebook. 
-										The first and second chapter don't have a notebook as they are more introductory and don't really have examples to replicate. 
-										I'll leave a short description of what is seen on each chapter I've read so as to serve as a guide in case you want to read it or check
-										my python codes. A more detailed description of the case studies can be found in the python notebooks.</p>
 
-									<h3>Chapter 3 - Exploratory Data Analysis</h3>
-									<p>On chapter 3 we see some introduction to exploratory data analysis and we take a look at the distribution of our datasets 
-										(you can check out how to plot these distributions). We also check the location, dispersion, skewness and kurtosis measures of our data
-										and take a quick look at correlation.
-									</p>
+									<h2>Datasets Overview</h2>
+									<p>The modeling pipelines utilize the standardized credit risk benchmarks from the textbook. These datasets provide excellent sandboxes for evaluating statistical models:</p>
+									<ul>
+										<li><strong>HMEQ (Home Equity Loans):</strong> Features characteristics and delinquency outcomes of 5,960 home equity loans, ideal for standard binary classification (scorecard modeling).</li>
+										<li><strong>Mortgage Panel Data:</strong> A large-scale longitudinal panel of 50,000 U.S. residential mortgages observed over 60 discrete periods, designed for survival and time-to-default hazard modeling.</li>
+										<li><strong>LGD Dataset:</strong> Contains 2,545 observations on defaulted loans and their corresponding recovery percentages, showcasing the bimodal distribution characteristic of Loss Given Default.</li>
+										<li><strong>Corporate Ratings:</strong> Historical credit rating transitions and migration profiles (numerically encoded from 1 = AAA onwards) for calculating credit migration matrices.</li>
+									</ul>
+
+									<hr class="major" />
+
+									<h2>Repository Roadmap & Chapter Breakdown</h2>
+									<p>The companion codebase is structured chronologically, mapping to the econometric and risk-modeling concepts of the textbook chapters. I am actively expanding and refining the notebooks as my research advances:</p>
+
+									<h3>Chapter 3 - Exploratory Data Analysis (EDA)</h3>
+									<p>Focuses on initial risk data profiling. Implementations cover statistical moments (mean, variance, skewness, and kurtosis), correlation matrices, and customized statistical plots to detect data density and underlying distributions.</p>
+
 									<h3>Chapter 4 - Data Preprocessing for Credit Risk Modeling</h3>
-									<p>Here we learn how to preprocess our data, which is an important step in every data analysis. We take a look at the importance
-										of sampling and make some plots of the data in our distribution to try getting some insights about it. We learn about missing values
-										and their impact in our analysis as well as how to deal with it, the same goes for outliers. There are also topics on standardizing, categorization 
-										and variable selection, which we will implement in the following chapters.
-									</p>
-									<h3>Chapter 5 - Credit Scoring</h3>
-									<p>In this chapter, we dive into the construction of traditional credit scoring models. We focus on logistic regression as the primary tool for binary 
-										classification (default vs. non-default) and explore how to transform variables using Weight of Evidence (WoE) to create a final scorecard.</p>
+									<p>An essential phase in regulatory modeling. Features robust procedures for random/stratified sampling, statistical imputation of missing values, outlier detection using distance metrics, variable categorization, and standardized scaling.</p>
+
+									<h3>Chapter 5 - Credit Scoring & Scorecard Engineering</h3>
+									<p>Details the creation of traditional Basel-compliant scorecards. Focuses on binary classification via Logistic Regression, binning continuous covariates using Weight of Evidence (WoE) transformations, and calculating Information Value (IV) for variable selection.</p>
 
 									<h3>Chapter 6 - PD Discrete Time Hazard Models</h3>
-									<p>This chapter introduces survival analysis in a discrete framework. We learn how to model the Probability of Default (PD) by considering the 
-										"time-to-default," allowing us to observe how the risk profile of a borrower changes across different time periods or "snapshots."</p>
+									<p>Introduces longitudinal survival modeling for Probability of Default (PD). Demonstrates how to format panel mortgage data into a multi-period framework and fit discrete hazard rate models using logistic regression over specific observation windows.</p>
 
 									<h3>Chapter 7 - PD Continuous-Time Hazard Models</h3>
-									<p>Expanding on survival analysis, we look at continuous-time models like the Cox Proportional Hazards model. This allows for a more granular 
-										analysis of when a default event occurs, incorporating both time-varying and time-invariant covariates to estimate hazard rates.</p>
+									<p>Expands survival analysis into continuous time using the semi-parametric Cox Proportional Hazards framework. Explores estimation of baseline hazards, hazard ratios, and handling time-varying covariates to model default trajectories.</p>
 
-									<h3>Chapter 8 - Low Default Portfolios</h3>
-									<p>Modeling risk for portfolios with very few historical defaults (like sovereign or high-corporate debt) is a major challenge. This 
-										chapter explores specialized statistical techniques, such as the "Pluto and Tasche" approach, to estimate PDs even when data is extremely scarce.</p>
+									<h3>Chapter 8 - Low Default Portfolios (LDP)</h3>
+									<p>Addresses modeling challenges for asset classes with sparse historical default observations (e.g., sovereign or high-corporate exposures). Features implementation of the <em>Pluto and Tasche</em> statistical methodology to estimate conservative upper bounds for PDs.</p>
 
-									<h3>Chapter 9 - Default Correlations and Credit Portfolio Risk</h3>
-									<p>Credit risk isn't just about individual borrowers; it's about how they fail together. We explore default correlations and how to 
-										measure the risk of an entire portfolio, looking at the impact of concentration and diversification using various correlation frameworks.</p>
+									<h3>Chapter 9 - Default Correlations & Credit Portfolio Risk</h3>
+									<p>Moves beyond individual exposures to portfolio-level credit dynamics. Explores the estimation of default correlations, credit migration matrices, and portfolio credit loss simulations under different correlation and copula frameworks.</p>
 
-									<h3>Chapter 10 - LGD and Recovery Rates</h3>
-									<p>This chapter shifts focus to Loss Given Default (LGD). We examine how to model the amount that can be recovered after a default 
-										has occurred, discussing the bimodal nature of recovery data and the different regression techniques used to predict loss severity.</p>
+									<h3>Chapter 10 - Loss Given Default (LGD) Modeling</h3>
+									<p>Addresses the estimation of loss severity post-default. Implements regression methodologies tailored to handle the highly bimodal, bounded [0, 1] nature of LGD distributions, comparing classical OLS with Beta Regression, fractional response models, and custom **Tobit Regression (`tobit_reg.py`)** recovery rate pipelines.</p>
 
-									<h3>Chapter 11 - EAD and Adverse Selection</h3>
-									<p>Here we analyze Exposure at Default (EAD), specifically for revolving products like credit cards. We look at how borrowers 
-										might increase their credit usage as they approach default (adverse selection) and how to calculate Credit Conversion Factors (CCF).</p>
+									<h3>Chapter 11 - Exposure at Default (EAD) & Adverse Selection</h3>
+									<p>Analyzes exposure dynamics for revolving credit products (e.g., credit cards). Focuses on calculating Credit Conversion Factors (CCF) and modeling adverse selection effects—where borrowers draw down credit limits as default approaches.</p>
 
-									<h3>Chapter 12 - Bayesian Methods for Credit Risk Modeling</h3>
-									<p>This chapter introduces an alternative statistical philosophy. We explore how Bayesian inference can be used to incorporate 
-										prior knowledge or expert opinions into our risk models, which is particularly useful when dealing with limited historical data.</p>
+									<h3>Chapter 12 - Bayesian Credit Risk Modeling</h3>
+									<p>Applies Bayesian inference as an alternative to frequentist estimation. Uses Markov Chain Monte Carlo (MCMC) simulations to inject prior expert distribution parameters, stabilizing estimations in low-data regimes.</p>
 
-									<h3>Chapter 13 - Model Validation</h3>
-									<p>Validation is critical for regulatory compliance. We learn how to test our models for accuracy and stability using backtesting, 
-										benchmarking, and various statistical tests to ensure that the PD, LGD, and EAD estimates remain reliable over time.</p>
+									<h3>Chapter 13 - Model Validation & Performance Metrics</h3>
+									<p>Details critical regulatory backtesting protocols. Implements predictive power metrics (Gini Coefficient, AUC-ROC, Kolmogorov-Smirnov test) alongside model stability metrics (Population Stability Index - PSI, Characteristic Stability Index - CSI), featuring reproducible visual validation trees and backtesting framework diagrams.</p>
 
-									<h3>Chapter 14 - Stress Testing</h3>
-									<p>The final chapter explores how to evaluate the resilience of credit portfolios under extreme but plausible economic scenarios. 
-										We look at how to link macroeconomic variables to credit risk parameters to satisfy "Stress Test" requirements from regulators.</p>
+									<h3>Chapter 14 - Credit Portfolio Stress Testing</h3>
+									<p>Establishes stress-testing frameworks. Integrates macroeconomic indicators (GDP growth, unemployment rate) into credit risk models to project future default rates and portfolio losses under adverse economic scenarios.</p>
+
+									<hr class="major" />
+
+									<h2>Repository Access</h2>
+									<p>To inspect the Python code, review the mathematical annotations, or run the Jupyter notebooks locally, check out the main repository:</p>
+									<ul class="actions">
+										<li><a href="https://github.com/gtazevedo/cra_mtae_sas_in_py" class="button primary big" target="_blank"><span class="icon brands fa-github"></span> Explore the Repository on GitHub</a></li>
+									</ul>
+
 								</section>
 
 						</div>
 					</div>
 
 				<!-- Sidebar -->
-				<div id="sidebar">
-					<div class="inner">
+					<div id="sidebar">
+						<div class="inner">
 
-						<!-- Search -->
-							<section id="search" class="alt">
-								<form method="post" action="#">
-									<input type="text" name="query" id="query" placeholder="Search" />
-								</form>
-							</section>
+							<!-- Menu -->
+								<nav id="menu">
+									<header class="major">
+										<h2>Menu</h2>
+									</header>
+									<ul>
+										<li><a href="index.html">Homepage</a></li>
+										<li><a href="welcome.html">About Me</a></li>
+										<li>
+											<span class="opener">Projects</span>
+											<ul>
+												<li><a href="cra_in_py.html">Credit Risk in Python</a></li>
+												<li><a href="the_book_club.html">The Book Club</a></li>
+												<li><a href="pkmn_fire_red.html">Pokémon AI Agent</a></li>
+											</ul>
+										</li>
+									</ul>
+								</nav>
 
-						<!-- Menu -->
-							<nav id="menu">
-								<header class="major">
-									<h2>Menu</h2>
-								</header>
-								<ul>
-									<li><a href="index.html">Homepage</a></li>
-									<li>
-										<span class="opener">Projects</span>
-										<ul>
-											<li><a href="cra_in_py.html">CRA in Python</a></li>
-										</ul>
-									</li>
-								</ul>
-							</nav>
+							<!-- Get in Touch -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<p>Interested in collaborating on quantitative projects, discussing credit risk methodology, or exploring professional opportunities? Let's connect.</p>
+									<ul class="contact">
+										<li class="icon solid fa-envelope">gtazevedo [at] github</li>
+										<li class="icon brands fa-linkedin-in"><a href="https://www.linkedin.com/in/tolottiazevedo/" target="_blank">LinkedIn Profile</a></li>
+										<li class="icon brands fa-github"><a href="https://github.com/gtazevedo" target="_blank">GitHub Profile</a></li>
+									</ul>
+								</section>
 
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; gtazevedo. All rights reserved.<br />Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+								</footer>
+
+						</div>
+					</div>
 
 			</div>
 
