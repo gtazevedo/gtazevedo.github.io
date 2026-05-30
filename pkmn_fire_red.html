@@ -79,11 +79,12 @@
 											</ul>
 										</div>
 										<div class="col-6 col-12-medium">
-											<h3>4. ProgressManager & Curriculum Milestones</h3>
-											<p>To overcome exploration bottlenecks, a custom curriculum progress manager acts as an automated state-saving engine:</p>
+											<h3>4. ProgressManager & Event Flags Curriculum</h3>
+											<p>To overcome exploration bottlenecks, the agent abandons hardcoded milestones in favor of a purely curiosity-driven progression mechanism based on the game's internal Event Flags:</p>
 											<ul>
-												<li><strong>Milestone Checkpoints:</strong> Automatically monitors game RAM variables (such as map coordinates and gym badges) to save emulator states at milestone cities (Viridian, Pewter, Cerulean, Vermilion, Celadon, Fuchsia, Saffron, Cinnabar, Indigo Plateau).</li>
-												<li><strong>Adaptive Resets:</strong> Randomizes resetting states. The agent adapts from resetting at the very beginning to spawning at advanced milestone checkpoints, encouraging faster map exploration.</li>
+												<li><strong>Dynamic Memory Offsets:</strong> The agent reads the game's dynamic <code>SaveBlock1</code> pointer natively from IRAM, mapping a 2304-bit array that represents every storyline event (e.g., getting a potion, beating a gym, talking to NPCs).</li>
+												<li><strong>Anti-Farming High-Score System:</strong> The agent is only rewarded when the sum of activated event flags strictly exceeds its historical global record, entirely eliminating infinite reward hacking loops (such as toggling PCs on and off).</li>
+												<li><strong>Adaptive State Trees:</strong> The environment automatically saves branching GBA checkpoints every time 5 novel events are discovered, spawning future episodes randomly along the frontier of its knowledge to build a massive exploration curriculum.</li>
 											</ul>
 										</div>
 									</div>
