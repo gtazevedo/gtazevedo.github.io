@@ -3,7 +3,7 @@
 	Adapted from Editorial by HTML5 UP
 	html5up.net | @ajlkn
 -->
-<html>
+<html lang="en">
 	<head>
 		<title>gtazevedo | Quantitative Risk Portfolio</title>
 		<meta charset="utf-8" />
@@ -33,12 +33,12 @@
 									<div class="content">
 										<header>
 											<h1>Quantitative Risk Analytics<br />
-											& Financial Modeling</h1>
-											<p>Bridging advanced risk frameworks, financial econometrics, and production-grade Python implementations.</p>
+											&amp; Financial Modeling</h1>
+											<p>Credit risk econometrics, fixed-income pricing in Python and Cython, and reinforcement learning systems.</p>
 										</header>
-										<p>Welcome. I am a Senior Risk Analyst and FRM® (Financial Risk Manager) certified professional. This platform is a curated space where I document my technical research, share optimized Python scripts, and apply mathematical models to financial risk management. Explore my active projects, AI research, and quantitative literature studies below.</p>
+										<p>I am a Senior Risk Analyst and FRM® (Financial Risk Manager) holder based in Brazil. This site documents my active repositories across tail credit risk modeling, Brazilian and offshore yield curve pricing, public market data clients, and hierarchical reinforcement learning agents.</p>
 										<ul class="actions">
-											<li><a href="welcome.html" class="button big">About Me & Philosophy</a></li>
+											<li><a href="welcome.html" class="button big">About Me</a></li>
 										</ul>
 									</div>
 									<span class="image object">
@@ -55,62 +55,78 @@
 										<article>
 											<span class="icon solid fa-chart-line"></span>
 											<div class="content">
-												<h3>Quantitative Credit Risk Modeling</h3>
-												<p>Designing robust regulatory and economic capital frameworks (Basel III/IV, IFRS 9). Proficient in Probability of Default (PD), Loss Given Default (LGD), Exposure at Default (EAD) estimation, and scorecard engineering (WoE).</p>
+												<h3>Credit Risk &amp; Tail Econometrics</h3>
+												<p>Basel III/IV and IFRS 9 modeling for PD, LGD, EAD, WoE scorecards, and survival hazard regressions. In Brazilian corporate credit, this includes <code>AR(1)-EGARCH(1,1)</code> with Student-t innovations, 99% VaR and Expected Shortfall, and regime classification with K-Means and Gaussian HMM.</p>
 											</div>
 										</article>
 										<article>
 											<span class="icon solid fa-dollar-sign"></span>
 											<div class="content">
-												<h3>Financial Econometrics & Derivatives</h3>
-												<p>Analyzing derivative pricing, volatility forecasting, structural asset-liability management (ALM), and quantitative time-series modeling to assess portfolio market and credit risk under varying regimes.</p>
-											</div>
-										</article>
-										<article>
-											<span class="icon solid fa-brain"></span>
-											<div class="content">
-												<h3>Machine Learning & Bayesian Statistics</h3>
-												<p>Leveraging Bayesian inference to handle parameter uncertainty and low-default data constraints, alongside advanced machine learning architectures for non-linear risk classification and predictive modeling.</p>
+												<h3>Fixed Income &amp; Derivatives Pricing</h3>
+												<p>Onshore (<code>BUS/252</code>) and offshore (<code>ACT/360</code>, <code>ACT/365</code>) yield curve construction, Brazilian federal bonds (<code>LTN</code>, <code>NTN-F</code>, <code>NTN-B</code>, <code>NTN-C</code>, <code>LFT</code>), private credit securities, linear swaps, options, and SVI, SABR, and Dupire volatility surfaces.</p>
 											</div>
 										</article>
 										<article>
 											<span class="icon solid fa-code"></span>
 											<div class="content">
-												<h3>Systems Engineering & AI Agents</h3>
-												<p>Developing high-performance, object-oriented code, automated scripting, and reinforcement learning agents. Transitioning legacy mathematical scripts into modern, scalable software pipelines.</p>
+												<h3>Quantitative Data Engineering &amp; Cython</h3>
+												<p>Compiled Cython and C numerical kernels with <code>O(log n)</code> binary search and spline caching, automated ingestion for B3, ANBIMA REUNE, BCB SGS, and SND (<code>debentures.com.br</code>), and deterministic <code>pytest</code> validation suites.</p>
+											</div>
+										</article>
+										<article>
+											<span class="icon solid fa-brain"></span>
+											<div class="content">
+												<h3>Reinforcement Learning &amp; Systems Architecture</h3>
+												<p>Hierarchical <code>RecurrentPPO</code> agents in <code>stable-retro</code> with direct GBA memory decoding (<code>SaveBlock1</code> and EWRAM), asynchronous local LLM planning via Ollama, and experiment tracking in MLflow and TensorBoard.</p>
 											</div>
 										</article>
 									</div>
 								</section>
 
-							<!-- Section: Active Projects & Roadmaps -->
+							<!-- Section: Active Projects -->
 								<section>
 									<header class="major">
-										<h2>Active Projects & Roadmaps</h2>
+										<h2>Active Projects</h2>
 									</header>
 									<div class="posts">
 										<article>
-											<a href="cra_in_py.html" class="image"><img src="images/pic01.jpg" alt="Credit Risk Analytics" /></a>
+											<a href="credit_tail_analytics.html" class="image"><img src="images/pic01.jpg" alt="Credit Tail Analytics" /></a>
+											<h3>Credit Tail Analytics</h3>
+											<p>End-to-end tail risk and regime-switching pipeline for Brazilian corporate debentures. Combines <code>AR(1)-EGARCH(1,1)-t</code> volatility filters, Borda Count feature selection, K-Means and Gaussian HMM classifiers, a 50 bps backtest, and Block Bootstrap inference.</p>
+											<ul class="actions">
+												<li><a href="credit_tail_analytics.html" class="button">Explore Project</a></li>
+											</ul>
+										</article>
+										<article>
+											<a href="bz_pricing.html" class="image"><img src="images/pic02.jpg" alt="bz_pricing Fixed Income Library" /></a>
+											<h3>bz_pricing</h3>
+											<p>Cython and Python pricing library for Brazilian onshore and international offshore term structures, federal and private credit bonds, linear derivatives, options, and volatility surfaces. Validates 50 ANBIMA federal bonds to six decimal places.</p>
+											<ul class="actions">
+												<li><a href="bz_pricing.html" class="button">Explore Project</a></li>
+											</ul>
+										</article>
+										<article>
+											<a href="cra_in_py.html" class="image"><img src="images/pic04.jpg" alt="Credit Risk Analytics in Python" /></a>
 											<h3>Credit Risk Analytics in Python</h3>
-											<p>Translating complex credit risk methodologies from SAS/R into modular, production-ready Python notebooks. Covers Weight of Evidence (WoE) scorecards, survival hazard models, stress testing, and low-default portfolio modeling.</p>
+											<p>Python Jupyter notebook translations of Chapters 3 through 14 of Baesens, Roesch, and Scheule (2016). Covers WoE scorecards, discrete and continuous PD hazards, LGD Tobit regression (<code>tobit_reg.py</code>), Bayesian MCMC, validation, and stress testing.</p>
 											<ul class="actions">
 												<li><a href="cra_in_py.html" class="button">Explore Project</a></li>
 											</ul>
 										</article>
 										<article>
-											<a href="the_book_club.html" class="image"><img src="images/pic02.jpg" alt="The Book Club" /></a>
-											<h3>The Book Club <span style="font-size: 0.7em; color: #f56a6a; font-weight: bold; margin-left: 10px;">[Active Study Roadmap]</span></h3>
-											<p>An ongoing chapter-by-chapter reading and modeling plan designed to implement theoretical concepts from leading textbooks in quantitative finance, econometrics, and Bayesian statistics in Python.</p>
+											<a href="debentures_dot_com.html" class="image"><img src="images/pic05.jpg" alt="debentures_dot_com Python Client" /></a>
+											<h3>debentures_dot_com</h3>
+											<p>Python client (<code>pip install debentures-dot-com</code>) for querying corporate debenture issuances, corporate inventories, financial events, and secondary-market prices from Brazil's SND portal (<code>debentures.com.br</code>).</p>
 											<ul class="actions">
-												<li><a href="the_book_club.html" class="button">View Roadmap</a></li>
+												<li><a href="debentures_dot_com.html" class="button">Explore Project</a></li>
 											</ul>
 										</article>
 										<article>
-											<a href="pkmn_fire_red.html" class="image"><img src="images/pic03.jpg" alt="Pokemon Fire Red AI Agent" /></a>
-											<h3>Pokémon Fire Red Agent <span style="font-size: 0.7em; color: #f56a6a; font-weight: bold; margin-left: 10px;">[Active RL Project]</span></h3>
-											<p>A deep reinforcement learning agent (Recurrent PPO) trained in parallelized GBA emulators. Integrates real-time Tesseract OCR text parsing as neural network features and implements custom curriculum progress milestones.</p>
+											<a href="pkmn_fire_red.html" class="image"><img src="images/pic03.jpg" alt="Pokémon FireRed RL Agent" /></a>
+											<h3>Pokémon FireRed RL Agent</h3>
+											<p>Hierarchical <code>RecurrentPPO</code> agent in <code>stable-retro</code> that reads GBA EWRAM and <code>SaveBlock1</code> event flags directly, executes deterministic tactical battle and menu macros, and queries an asynchronous Ollama <code>Strategist</code>.</p>
 											<ul class="actions">
-												<li><a href="pkmn_fire_red.html" class="button">Explore AI Agent</a></li>
+												<li><a href="pkmn_fire_red.html" class="button">Explore Project</a></li>
 											</ul>
 										</article>
 									</div>
@@ -134,9 +150,11 @@
 										<li>
 											<span class="opener">Projects</span>
 											<ul>
+												<li><a href="credit_tail_analytics.html">Credit Tail Analytics</a></li>
+												<li><a href="bz_pricing.html">bz_pricing</a></li>
 												<li><a href="cra_in_py.html">Credit Risk in Python</a></li>
-												<li><a href="the_book_club.html">The Book Club</a></li>
-												<li><a href="pkmn_fire_red.html">Pokémon AI Agent</a></li>
+												<li><a href="debentures_dot_com.html">debentures_dot_com</a></li>
+												<li><a href="pkmn_fire_red.html">Pokémon FireRed RL Agent</a></li>
 											</ul>
 										</li>
 									</ul>
@@ -147,7 +165,7 @@
 									<header class="major">
 										<h2>Get in touch</h2>
 									</header>
-									<p>Interested in collaborating on quantitative projects, discussing credit risk methodology, or exploring professional opportunities? Let's connect.</p>
+									<p>For questions on quantitative modeling, open-source pricing tools, or technical collaboration, reach out through GitHub or LinkedIn.</p>
 									<ul class="contact">
 										<li class="icon solid fa-envelope">gtazevedo [at] github</li>
 										<li class="icon brands fa-linkedin-in"><a href="https://www.linkedin.com/in/tolottiazevedo/" target="_blank">LinkedIn Profile</a></li>

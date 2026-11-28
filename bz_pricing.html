@@ -1,0 +1,290 @@
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>bz_pricing | gtazevedo</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="index.html" class="logo"><strong>Quantitative Risk Portfolio</strong> by gtazevedo</a>
+									<ul class="icons">
+										<li><a href="https://github.com/gtazevedo" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+										<li><a href="https://www.linkedin.com/in/tolottiazevedo/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+									</ul>
+								</header>
+
+							<!-- Content -->
+								<section>
+									<header class="main">
+										<h1>bz_pricing</h1>
+									</header>
+
+									<p><code>bz_pricing</code> is a Cython 3.0+ and Python (3.10–3.13, MIT) pricing library for Brazilian onshore and international offshore term structures, sovereign and corporate fixed income, linear derivatives, options, and volatility surfaces. Its numerical core (<code>src/bz_pricing/core/*.pyx</code> and <code>.pxd</code>) compiles interpolation, discount factor lookups, cashflow engines, and option pricing into C extensions with <code>O(log n)</code> binary search, spline caching, and native day-count conventions (<code>BUS/252</code>, <code>ACT/360</code>, <code>ACT/365</code>, and <code>30/360</code>).</p>
+
+									<p>The library runs offline via <code>CurveManager(allow_download=False)</code> when given user vertices or primary inputs (futures, inflation expectations, swap discount factors, or spot quotes), and supports automated market ingestion when <code>allow_download=True</code> across B3, ANBIMA, BCB SGS/Focus, NY Fed, ECB, and Banxico sources.</p>
+
+									<hr class="major" />
+
+									<h2>Supported Curves &amp; Instruments</h2>
+
+									<div class="row">
+										<div class="col-6 col-12-medium">
+											<h3>Term Structures &amp; Interpolators</h3>
+											<ul>
+												<li>Onshore curves: <code>PRE</code> (<code>DI1</code>), <code>SLP</code> (<code>OC1</code>), <code>LTN</code>, <code>TJLP</code>, <code>TBF</code>/<code>TR</code>, <code>DIC</code>/<code>DIM</code>/<code>DPL</code> (<code>DAP</code>), <code>DOL</code>/<code>DOC</code>/<code>DCL</code>/<code>EUC</code>/<code>YCL</code>, <code>PTX</code>/<code>EUR</code>/<code>JPY</code>, and <code>INP</code>/<code>BRP</code>/<code>CYI</code>.</li>
+												<li>Offshore curves: <code>SFR</code>, <code>EST</code>, <code>TIE</code>, <code>ZUS</code>, <code>ZEU</code>, <code>ZMX</code>, and bootstrapping for <code>SOFR_OIS</code>, <code>ESTR_OIS</code>, <code>SONIA_OIS</code>, <code>TONA_OIS</code>, and <code>UST_PAR</code>.</li>
+												<li>Cython interpolators: <code>FlatForward252Interpolator</code>, <code>FlatForward252LinearInterpolator</code>, <code>Linear360Interpolator</code>, <code>PriceInterpolator</code>, <code>MonotoneConvexInterpolator</code>, <code>LogLinearDiscountInterpolator</code>, <code>LogCubicDiscountInterpolator</code>, <code>NelsonSiegelCurve</code>, and <code>SvenssonCurve</code>.</li>
+											</ul>
+										</div>
+										<div class="col-6 col-12-medium">
+											<h3>Sovereign, Offshore &amp; Private Credit</h3>
+											<ul>
+												<li>Brazilian federal bonds (<code>tpf.py</code>): <code>LTN</code>, <code>NTNF</code>, <code>NTNB</code>, <code>NTNBPrincipal</code>, <code>NTNC</code>, and <code>LFT</code> with VNA calculation from VNE (<code>vna_engine.py</code>), multi-curve real/inflation discounting, and <code>custom_cashflows</code>.</li>
+												<li>Offshore bonds (<code>offshore_bonds.py</code>): <code>USTreasuryBill</code>, <code>USTreasuryNoteBond</code>, <code>TIPS</code>, and <code>OffshoreBond</code> with Z-Spread, G-Spread, and hazard-rate calculations.</li>
+												<li>Private credit (<code>credit.py</code>): <code>Debenture</code>, <code>CRI</code>, <code>CRA</code>, <code>CotaFIDC</code>, <code>LetraFinanceira</code>, and <code>HazardRateCurve</code> with SND/ANBIMA schedules, PU Par, tax gross-up, YTM/IRR, credit DV01, and <code>price_credit_portfolio</code>.</li>
+											</ul>
+										</div>
+									</div>
+
+									<hr class="major" />
+
+									<h3>Linear Derivatives, Options &amp; Volatility Surfaces</h3>
+									<p><code>derivatives.py</code> implements <code>DI1Future</code>, <code>DDIFuture</code>, <code>DAPFuture</code>, <code>DOLFuture</code>, <code>INDFuture</code>, <code>SOFRFuture</code> (<code>SR3</code> and <code>SR1</code>), <code>SwapDIxPRE</code>, <code>SwapDIxIPCA</code>, <code>OISSwap</code>, <code>CrossCurrencySwap</code> (BRL/USD par basis), and <code>NDFContract</code> with DV01 and batch valuation (<code>price_di1_portfolio</code>). <code>options.py</code> and <code>volatility/</code> cover <code>EquityOption</code> (Cython CRR binomial tree with <code>discrete_dividends</code> and <code>prop_dividends</code>), <code>FXOption</code>, <code>IDIOption</code>, <code>DI1Option</code>, <code>CorradoSuOption</code>, <code>Swaption</code>, <code>CapFloor</code>, <code>BarrierOption</code>, <code>AsianOption</code>, <code>SVISlice</code>, <code>SABRSlice</code>, <code>LognormalMixtureSlice</code>, <code>BloombergMixtureSurface</code>, <code>KalmanDividendFilter</code>, Breeden-Litzenberger implied densities, and Dupire local volatility.</p>
+
+									<hr class="major" />
+
+									<h2>Empirical Validation (Base Date 2026-10-30)</h2>
+
+									<h3>Sparse-Vertex Curve Reconstruction vs. B3</h3>
+									<p>Rather than storing pre-interpolated daily grids, <code>tests/test_curves.py</code> reconstructs each curve strictly from its sparse market vertices (futures, swap nodes, or inflation release dates) and compares every interpolated tenor against official B3 reference curves on 2026-10-30.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Code</th>
+													<th>Term Structure</th>
+													<th>Base Vertices</th>
+													<th>Evaluated Points</th>
+													<th>Mean Absolute Error (MAE)</th>
+													<th>Max Absolute Error</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td><code>PRE</code></td>
+													<td>Nominal Fixed Rate (DI x Pré — <code>DI1</code>)</td>
+													<td>39</td>
+													<td>262</td>
+													<td>0.0009% p.a.</td>
+													<td>0.0100% p.a.</td>
+												</tr>
+												<tr>
+													<td><code>SLP</code></td>
+													<td>Selic x Pré (<code>OC1</code> Futures)</td>
+													<td>19</td>
+													<td>242</td>
+													<td>0.0006% p.a.</td>
+													<td>0.0100% p.a.</td>
+												</tr>
+												<tr>
+													<td><code>DIC</code></td>
+													<td>Dirty IPCA Coupon (Steps + Long Vertices)</td>
+													<td>150</td>
+													<td>262</td>
+													<td>0.0009% p.a.</td>
+													<td>0.0100% p.a.</td>
+												</tr>
+												<tr>
+													<td><code>DPL</code></td>
+													<td>Clean IPCA Coupon (<code>DAP</code> Futures)</td>
+													<td>20</td>
+													<td>262</td>
+													<td>0.0017% p.a.</td>
+													<td>0.0100% p.a.</td>
+												</tr>
+												<tr>
+													<td><code>DOC</code></td>
+													<td>Clean FX Coupon (V1 + <code>DDI</code> Futures)</td>
+													<td>45</td>
+													<td>262</td>
+													<td>0.0010% p.a.</td>
+													<td>0.0100% p.a.</td>
+												</tr>
+												<tr>
+													<td><code>EUC</code></td>
+													<td>Euro FX Coupon (<code>DOC</code> + <code>SDE</code>)</td>
+													<td>94</td>
+													<td>262</td>
+													<td>0.0014% p.a.</td>
+													<td>0.0100% p.a.</td>
+												</tr>
+												<tr>
+													<td><code>ZUS</code></td>
+													<td>Offshore Zero-Coupon SOFR Swaps (<code>LIB</code>)</td>
+													<td>73</td>
+													<td>278</td>
+													<td>0.0003% p.a.</td>
+													<td>0.0100% p.a.</td>
+												</tr>
+												<tr>
+													<td><code>PTX</code></td>
+													<td>BRL/USD Forward Exchange Rate</td>
+													<td>45</td>
+													<td>262</td>
+													<td>R$ 0.0001</td>
+													<td>R$ 0.0011</td>
+												</tr>
+												<tr>
+													<td><code>INP</code></td>
+													<td>Ibovespa Futures (Spot + <code>IND</code>)</td>
+													<td>15</td>
+													<td>259</td>
+													<td>0.0000 pt</td>
+													<td>0.0000 pt</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<h3>ANBIMA Federal Bonds &amp; Secondary-Market Debentures</h3>
+									<p>The automated test <code>test_all_anbima_bonds_20261030</code> in <code>tests/test_bonds.py</code> checks calculated prices against all 50 active Brazilian federal bonds published by ANBIMA in <code>ANBIMA_MS_20261030.csv</code>. For private credit, <code>tests/test_debentures.py</code> reproduces the theoretical PU Par of <code>VALEA0</code> (Vale S.A., IPCA + 6.40% p.a., VNA R$ 1,096.791130, accrued interest 0.270486%) at R$ 1,099.757794 with R$ 0.000000 divergence from SND, and prices the 1,272 debentures in ANBIMA's secondary-market file <code>db261030.txt</code>.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Bond Family</th>
+													<th>Active Securities</th>
+													<th>Maturity Range</th>
+													<th>Max Observed Divergence</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>LTN</td>
+													<td>11</td>
+													<td>2027 to 2032</td>
+													<td>R$ 0.000000</td>
+												</tr>
+												<tr>
+													<td>NTN-F</td>
+													<td>6</td>
+													<td>2027 to 2037</td>
+													<td>R$ 0.000000</td>
+												</tr>
+												<tr>
+													<td>LFT</td>
+													<td>18</td>
+													<td>2027 to 2032</td>
+													<td>R$ 0.000000</td>
+												</tr>
+												<tr>
+													<td>NTN-B</td>
+													<td>14</td>
+													<td>2027 to 2060</td>
+													<td>R$ 0.000000</td>
+												</tr>
+												<tr>
+													<td>NTN-C</td>
+													<td>1</td>
+													<td>2031</td>
+													<td>R$ 0.000000</td>
+												</tr>
+												<tr>
+													<td><strong>Total</strong></td>
+													<td><strong>50</strong></td>
+													<td><strong>100% of active market</strong></td>
+													<td><strong>R$ 0.000000</strong></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<hr class="major" />
+
+									<h2>Repository Access</h2>
+									<p>Source code, Cython extensions, validation notebooks (<code>notebooks/</code>), and the <code>pytest</code> suite are hosted on GitHub.</p>
+									<ul class="actions">
+										<li><a href="https://github.com/gtazevedo/bz_pricing" class="button primary big" target="_blank"><span class="icon brands fa-github"></span> View Repository on GitHub</a></li>
+										<li><a href="https://github.com/gtazevedo/bz_pricing/wiki" class="button big" target="_blank">Project Wiki</a></li>
+									</ul>
+
+								</section>
+
+						</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+
+							<!-- Menu -->
+								<nav id="menu">
+									<header class="major">
+										<h2>Menu</h2>
+									</header>
+									<ul>
+										<li><a href="index.html">Homepage</a></li>
+										<li><a href="welcome.html">About Me</a></li>
+										<li>
+											<span class="opener">Projects</span>
+											<ul>
+												<li><a href="credit_tail_analytics.html">Credit Tail Analytics</a></li>
+												<li><a href="bz_pricing.html">bz_pricing</a></li>
+												<li><a href="cra_in_py.html">Credit Risk in Python</a></li>
+												<li><a href="debentures_dot_com.html">debentures_dot_com</a></li>
+												<li><a href="pkmn_fire_red.html">Pokémon FireRed RL Agent</a></li>
+											</ul>
+										</li>
+									</ul>
+								</nav>
+
+							<!-- Get in Touch -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<p>For questions on quantitative modeling, open-source pricing tools, or technical collaboration, reach out through GitHub or LinkedIn.</p>
+									<ul class="contact">
+										<li class="icon solid fa-envelope">gtazevedo [at] github</li>
+										<li class="icon brands fa-linkedin-in"><a href="https://www.linkedin.com/in/tolottiazevedo/" target="_blank">LinkedIn Profile</a></li>
+										<li class="icon brands fa-github"><a href="https://github.com/gtazevedo" target="_blank">GitHub Profile</a></li>
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; gtazevedo. All rights reserved.<br />Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+								</footer>
+
+						</div>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
