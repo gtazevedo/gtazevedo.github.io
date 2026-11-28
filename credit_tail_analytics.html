@@ -1,0 +1,292 @@
+<!DOCTYPE HTML>
+<!--
+	Editorial by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Credit Tail Analytics | gtazevedo</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="index.html" class="logo"><strong>Quantitative Risk Portfolio</strong> by gtazevedo</a>
+									<ul class="icons">
+										<li><a href="https://github.com/gtazevedo" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a></li>
+										<li><a href="https://www.linkedin.com/in/tolottiazevedo/" class="icon brands fa-linkedin-in" target="_blank"><span class="label">LinkedIn</span></a></li>
+									</ul>
+								</header>
+
+							<!-- Content -->
+								<section>
+									<header class="main">
+										<h1>Credit Tail Analytics</h1>
+									</header>
+
+									<p><code>credit_tail_analytics</code> is a Python package and empirical study that models conditional tail risk and latent credit regime switching in Brazilian over-the-counter corporate bonds (debentures). Developed as the capstone project for the postgraduate specialization in Statistics for Data Science at PUC Minas, the study compares temporal Markov-switching inference (Gaussian HMM) against static geometric clustering (K-Means) under realistic secondary-market trading costs.</p>
+
+									<p>The pipeline ingests secondary-market trades from ANBIMA REUNE, bond registry attributes via <code>debentures_dot_com</code> and ANBIMA Data, and macroeconomic series (CDI, Selic, IPCA) from Banco Central do Brasil (SGS). The dataset contains 529 debentures in the in-sample calibration window (2018–2022) and 663 series in the out-of-sample evaluation window (2023–2026). To avoid stale quote artifacts, an illiquidity filter excludes bonds classified in Band 3 (no quote or trade) in at least 95% of in-sample observations, while causal 1%/99% winsorization and <code>RobustScaler</code> parameters are fitted strictly on the in-sample period.</p>
+
+									<hr class="major" />
+
+									<h2>Three-Layer Quantitative Methodology</h2>
+
+									<h3>1. Tail Econometrics</h3>
+									<p>First-differenced credit spreads (<code>Delta Spread</code>) achieved stationarity in 95.7% of the sample under Augmented Dickey-Fuller tests. Across 32 candidate GARCH specifications evaluated by Akaike Information Criterion (AIC) on the 529 in-sample debentures, an <code>AR(1)-EGARCH(1,1)</code> model with Student-t innovations was selected to capture asymmetric volatility responses to spread widening. Two numerical bounds prevent optimizer divergence on illiquid bonds: the degrees of freedom satisfy <code>nu &gt;= 2.05</code> for finite second moments, and conditional volatility is capped at <code>20x P99(sigma_IS)</code>. From these parameters, the engine computes closed-form 99% Value at Risk and Expected Shortfall (<code>Expected_Shortfall_99</code>).</p>
+
+									<h3>2. Feature Selection and Regime Inference</h3>
+									<p>Combinatorial evaluation over 120 feature subsets using an ordinal Borda Count across Silhouette, Davies-Bouldin, and <code>ln(1 + Calinski-Harabasz)</code> selected three state variables: <code>Taxa_ZScore</code>, <code>Volatilidade_EGARCH</code>, and <code>Expected_Shortfall_99</code>. Three 3-state classifiers map observations into Green (low risk), Yellow (liquidity alert), and Red (structural stress) regimes:</p>
+									<ul>
+										<li><code>KMeans</code> (<code>regime.py</code>) applies Lloyd's algorithm with deterministic centroid ordering along polarity vector <code>w = [0.30, 0.30, 0.40]</code> to prevent label switching across re-estimations.</li>
+										<li><code>GaussianHMM</code> (<code>regime.py</code>) models first-order Markov transitions with Laplace smoothing (<code>alpha = 1.0</code>) and a 1% transition probability floor so sparse crisis regimes do not become absorbing states.</li>
+										<li>The convex ensemble combines 70% Gaussian HMM crisis probability and 30% K-Means crisis probability, smoothed with a 3-day exponential moving average (<code>EMA3</code>).</li>
+									</ul>
+
+									<h3>3. Out-of-Sample Tail Validation</h3>
+									<p>Across 663 out-of-sample series (2023–2026), discrete price steps in OTC trades lowered unconditional Kupiec POF non-rejection for 99% VaR to 32.7%. By contrast, Christoffersen's independence test recorded non-rejection in 88.1% of all bonds (97.5% in CDI% debentures and 90.4% in IPCA debentures), which aligns with the absence of temporal violation clustering.</p>
+
+									<hr class="major" />
+
+									<h2>Empirical Results (2023–2026)</h2>
+
+									<h3>Portfolio Backtest under Transaction Friction</h3>
+									<p>The tactical backtest in <code>backtest_financeiro.py</code> charges 50 bps (0.50%) per trade leg, enforces a 180-business-day repurchase quarantine after liquidation, and invests idle cash at 100% of daily CDI. Statistical significance against passive Buy-and-Hold is tested with a 10,000-iteration Stationary Block Bootstrap (<code>run_bootstrap.py</code>) using mean block length <code>L = 20</code> business days under <code>H0: E[Delta R] &lt;= 0</code>.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Strategy</th>
+													<th>Total Return</th>
+													<th>CAGR</th>
+													<th>Ann. Volatility</th>
+													<th>Max Drawdown</th>
+													<th>Calmar Ratio</th>
+													<th>Bootstrap p-value</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>Buy-and-Hold (Passive Benchmark)</td>
+													<td>22.42%</td>
+													<td>5.98%</td>
+													<td>3.50%</td>
+													<td>-4.79%</td>
+													<td>1.249</td>
+													<td>H0 baseline</td>
+												</tr>
+												<tr>
+													<td><strong>K-Means (Sell Yellow - Alert)</strong></td>
+													<td><strong>36.18%</strong></td>
+													<td><strong>9.27%</strong></td>
+													<td>8.92%</td>
+													<td>-5.78%</td>
+													<td><strong>1.603</strong></td>
+													<td><strong>0.0416</strong></td>
+												</tr>
+												<tr>
+													<td>K-Means (Default - Sell Red)</td>
+													<td>27.06%</td>
+													<td>7.11%</td>
+													<td>4.29%</td>
+													<td><strong>-4.16%</strong></td>
+													<td><strong>1.711</strong></td>
+													<td>0.1182</td>
+												</tr>
+												<tr>
+													<td>HMM (Sell Yellow - Alert)</td>
+													<td>32.62%</td>
+													<td>8.44%</td>
+													<td>12.56%</td>
+													<td>-9.74%</td>
+													<td>0.866</td>
+													<td>0.2140</td>
+												</tr>
+												<tr>
+													<td>HMM (Default - Sell Red)</td>
+													<td>25.95%</td>
+													<td>6.85%</td>
+													<td>8.82%</td>
+													<td>-6.71%</td>
+													<td>1.021</td>
+													<td>0.3815</td>
+												</tr>
+												<tr>
+													<td>Ensemble (Sell Yellow - Alert)</td>
+													<td>17.58%</td>
+													<td>4.76%</td>
+													<td>4.70%</td>
+													<td>-4.12%</td>
+													<td>1.156</td>
+													<td>0.8450</td>
+												</tr>
+												<tr>
+													<td>Ensemble (Default - Sell Red)</td>
+													<td>16.37%</td>
+													<td>4.45%</td>
+													<td>4.68%</td>
+													<td>-4.00%</td>
+													<td>1.111</td>
+													<td>0.8910</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<h3>Corporate Stress Case Studies (Lead Time)</h3>
+									<p>In gradual credit deterioration episodes such as Unigel (357 business days) and CVC Brasil (78 business days), the Gaussian HMM issued continuous alerts earlier than static K-Means. However, more frequent state transitions inside the HMM increased portfolio turnover, incurred repeated 50 bps costs, and produced a -9.74% drawdown, while signal divergence between HMM and K-Means lowered the Ensemble return to 16.37%. Using REUNE trade prices avoids mark-to-curve smoothing distortions, although it restricts daily model updates on bonds with long trading gaps such as Grupo Casas Bahia.</p>
+
+									<div class="table-wrapper">
+										<table class="alt">
+											<thead>
+												<tr>
+													<th>Issuer</th>
+													<th>Event Type</th>
+													<th>Peak Spread</th>
+													<th>HMM Continuous Alert</th>
+													<th>K-Means Continuous Alert</th>
+													<th>K-Means 180d Quarantine</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr>
+													<td>Light S.A.</td>
+													<td>Judicial Reorganization</td>
+													<td>120.9%</td>
+													<td>5 days early</td>
+													<td>3 days early</td>
+													<td><strong>102 days early</strong></td>
+												</tr>
+												<tr>
+													<td>CVC Brasil</td>
+													<td>Debt Reprofiling</td>
+													<td>21.0%</td>
+													<td>78 days early</td>
+													<td>669 days late</td>
+													<td>669 days late</td>
+												</tr>
+												<tr>
+													<td>Dasa</td>
+													<td>Debt Reprofiling</td>
+													<td>163.8%</td>
+													<td>1 day late</td>
+													<td>19 days late</td>
+													<td><strong>106 days early</strong></td>
+												</tr>
+												<tr>
+													<td>Multilaser</td>
+													<td>Waiver Breach</td>
+													<td>118.4%</td>
+													<td>5 days late</td>
+													<td>18 days late</td>
+													<td><strong>148 days early</strong></td>
+												</tr>
+												<tr>
+													<td>Unigel</td>
+													<td>Extrajudicial Reorganization</td>
+													<td>87.5%</td>
+													<td>357 days early</td>
+													<td>253 days early</td>
+													<td><strong>169 days early</strong></td>
+												</tr>
+												<tr>
+													<td>Grupo Pão de Açúcar (GPA)</td>
+													<td>Restructuring</td>
+													<td>190.7%</td>
+													<td>2 days early</td>
+													<td>129 days late</td>
+													<td><strong>164 days early</strong></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+
+									<hr class="major" />
+
+									<h2>Package Layout &amp; Artifacts</h2>
+									<ul>
+										<li><code>src/credit_tail_analytics/data/</code> — ANBIMA REUNE scraper, BCB SGS loader, and registry unification via <code>debentures_dot_com</code>.</li>
+										<li><code>src/credit_tail_analytics/models/credit_risk/</code> — <code>preprocessor.py</code>, <code>volatility.py</code>, <code>feature_selection.py</code>, <code>regime.py</code>, and <code>risk_pipeline.py</code>.</li>
+										<li><code>src/credit_tail_analytics/analysis/</code> — AIC selection across 32 GARCH models, Kupiec/Christoffersen tests, 50 bps backtest, and Block Bootstrap.</li>
+										<li><code>src/credit_tail_analytics/visualization/</code> — lead-time plots, Kupiec sensitivity curves, and issuer case-study panels.</li>
+										<li><code>academic/pos/TCC_Pos.pdf</code> — 20-page ABNT technical report compiled with Typst from <code>academic/pos/main.typ</code>.</li>
+									</ul>
+
+									<ul class="actions">
+										<li><a href="https://github.com/gtazevedo/credit-tail-analytic" class="button primary big" target="_blank"><span class="icon brands fa-github"></span> View Repository on GitHub</a></li>
+									</ul>
+
+								</section>
+
+						</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+
+							<!-- Menu -->
+								<nav id="menu">
+									<header class="major">
+										<h2>Menu</h2>
+									</header>
+									<ul>
+										<li><a href="index.html">Homepage</a></li>
+										<li><a href="welcome.html">About Me</a></li>
+										<li>
+											<span class="opener">Projects</span>
+											<ul>
+												<li><a href="credit_tail_analytics.html">Credit Tail Analytics</a></li>
+												<li><a href="bz_pricing.html">bz_pricing</a></li>
+												<li><a href="cra_in_py.html">Credit Risk in Python</a></li>
+												<li><a href="debentures_dot_com.html">debentures_dot_com</a></li>
+												<li><a href="pkmn_fire_red.html">Pokémon FireRed RL Agent</a></li>
+											</ul>
+										</li>
+									</ul>
+								</nav>
+
+							<!-- Get in Touch -->
+								<section>
+									<header class="major">
+										<h2>Get in touch</h2>
+									</header>
+									<p>For questions on quantitative modeling, open-source pricing tools, or technical collaboration, reach out through GitHub or LinkedIn.</p>
+									<ul class="contact">
+										<li class="icon solid fa-envelope">gtazevedo [at] github</li>
+										<li class="icon brands fa-linkedin-in"><a href="https://www.linkedin.com/in/tolottiazevedo/" target="_blank">LinkedIn Profile</a></li>
+										<li class="icon brands fa-github"><a href="https://github.com/gtazevedo" target="_blank">GitHub Profile</a></li>
+									</ul>
+								</section>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright">&copy; gtazevedo. All rights reserved.<br />Design: <a href="https://html5up.net">HTML5 UP</a>.</p>
+								</footer>
+
+						</div>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
